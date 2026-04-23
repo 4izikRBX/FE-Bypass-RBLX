@@ -1,0 +1,49 @@
+-- === УВЕДОМЛЕНИЕ ПЕРЕД ЗАГРУЗКОЙ ===
+pcall(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "4izik FE Bypass",
+        Text = "Loading scripts...",
+        Duration = 2
+    })
+end)
+
+-- === ФУНКЦИЯ БЕЗОПАСНОЙ ЗАГРУЗКИ ===
+local function safeLoad(url, name)
+    local success, content = pcall(function()
+        return game:HttpGet(url)
+    end)
+    if success and content and type(content) == "string" then
+        local func, loadErr = loadstring(content)
+        if func then
+            pcall(func)
+        else
+            warn("Обнаружена подозрительная активность RemoteEvent. Возможно, это античит. Используйте на свой риск.")
+            warn("A strange active RemoteEvent has been noticed. It is suspected to be an anti-cheat. Use at your own risk.")
+        end
+    else
+        warn("Обнаружена подозрительная активность RemoteEvent. Возможно, это античит. Используйте на свой риск.")
+        warn("A strange active RemoteEvent has been noticed. It is suspected to be an anti-cheat. Use at your own risk.")
+    end
+end
+
+-- === ТВОИ ОСНОВНЫЕ ЗАГРУЗКИ ===
+safeLoad("https://raw.githubusercontent.com/4izikRBX/Hybrid-FEBypass/refs/heads/main/Real", "Hybrid-FEBypass")
+task.wait(0.1)
+safeLoad("https://raw.githubusercontent.com/4izikRBX/FEKiller/refs/heads/main/FEBypass", "FEKiller")
+task.wait(0.1)
+safeLoad("https://raw.githubusercontent.com/4izikRBX/Hybrid-FEBypass/refs/heads/main/Real", "Hybrid-FEBypass (2)")
+task.wait(0.1)
+safeLoad("https://raw.githubusercontent.com/4izikRBX/Project4izikFEBypass/refs/heads/main/Real", "Project4izikFEBypass")
+task.wait(0.1)
+
+-- === УВЕДОМЛЕНИЕ ПОСЛЕ ЗАГРУЗКИ ===
+pcall(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "4izik FE Bypass",
+        Text = "FE Bypassed",
+        Duration = 3
+    })
+end)
+
+print("4izik: FE BYPASSED")
+_G.TEST = "OK"
